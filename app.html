@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>设计作品集 · 移动端</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #fef5ea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Space Grotesk', 'Noto Serif SC', sans-serif;
+        }
+        /* 手机模拟容器 */
+        .phone-mock {
+            width: 375px;
+            height: 700px;
+            background: rgba(255,245,235,0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 44px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2), 0 0 0 6px #FFF1BA, 0 0 0 12px #FF98CA;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        /* 弥散彩色背景内嵌 */
+        .phone-mock::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(240,78,152,0.2), transparent 60%),
+                        radial-gradient(circle at 85% 70%, rgba(0,255,191,0.25), transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .status-bar {
+            background: rgba(255,250,240,0.5);
+            backdrop-filter: blur(8px);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 500;
+            border-bottom: 1px solid #00FFBF;
+            position: relative;
+            z-index: 2;
+        }
+        .app-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 16px;
+            position: relative;
+            z-index: 2;
+        }
+        /* 底部导航 */
+        .bottom-nav {
+            background: rgba(255,245,235,0.7);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 12px 18px;
+            border-top: 1px solid #FF98CA;
+            position: relative;
+            z-index: 2;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: #4a2e3b;
+            cursor: pointer;
+            padding: 6px 14px;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        .nav-item i { font-size: 22px; }
+        .nav-item.active {
+            background: #00FFBF30;
+            color: #F04E98;
+            border: 1px solid #00FFBF;
+        }
+        .page {
+            display: none;
+            animation: fadeSlide 0.2s ease;
+        }
+        .page.active-page { display: block; }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 卡片样式 */
+        .card {
+            background: rgba(255, 250, 240, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0,255,191,0.5);
+            transition: 0.2s;
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 14px;
+        }
+        .card-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .btn-primary {
+            background: #F04E98;
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 40px;
+            width: 100%;
+            font-weight: 600;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #F04E98, #00FFBF);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+        }
+        /* 漂浮元素（移动端简化） */
+        .float-icon {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+<div class="phone-mock">
+    <!-- 漂浮小元素 -->
+    <div class="float-icon" style="top: 15%; left: 8%;">🦋</div>
+    <div class="float-icon" style="top: 70%; right: 5%;">🎐</div>
+    <div class="float-icon" style="bottom: 20%; left: 12%;">🏮</div>
+
+    <div class="status-bar">
+        <span>9:41</span>
+        <span><i class="fas fa-battery-full"></i> 23视传1</span>
+    </div>
+
+    <div class="app-main">
+        <!-- 首页 -->
+        <div id="homePage" class="page active-page">
+            <h2 style="margin-bottom: 16px;">精选作品</h2>
+            <div class="card" onclick="showToast('UI/UX 设计亮点')">
+                <img src="1.jpg" alt="纳爱斯小程序设计">
+                <div class="card-content">
+                    <div class="card-title">纳爱斯小程序设计</div>
+                    <p>全链路用户体验，高保真原型。</p>
+                </div>
+            </div>
+            <div class="card" onclick="showToast('品牌视觉案例')">
+                <img src="2.jpg" alt="食品视觉识别">
+                <div class="card-content">
+                    <div class="card-title">食品视觉识别</div>
+                    <p>VI系统及包装设计，可持续理念。</p>
+                </div>
+            </div>
+            <div class="card" onclick="showToast('插画系列')">
+                <img src="3.jpg" alt="黑白插画集">
+                <div class="card-content">
+                    <div class="card-title">黑白插画集</div>
+                    <p>数字插画，奇幻风格。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 作品集页面（网格） -->
+        <div id="portfolioPage" class="page">
+            <h2 style="margin-bottom: 16px;">全部作品</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="card" style="margin:0;" onclick="showModalDemo('纳爱斯小程序设计')"><img src="1.jpg"><div class="card-content"><strong>纳爱斯小程序</strong></div></div>
+                <div class="card" style="margin:0;" onclick="showModalDemo('食品视觉识别')"><img src="2.jpg"><div class="card-content"><strong>食品视觉识别</strong></div></div>
+                <div class="card" style="margin:0;" onclick="showModalDemo('黑白插画集')"><img src="3.jpg"><div class="card-content"><strong>黑白插画集</strong></div></div>
+                <div class="card" style="margin:0;" onclick="showModalDemo('门头导视')"><img src="4.jpg"><div class="card-content"><strong>门头导视</strong></div></div>
+                <div class="card" style="margin:0;" onclick="showModalDemo('仙叶茶手册')"><img src="5.jpg"><div class="card-content"><strong>仙叶茶手册</strong></div></div>
+                <div class="card" style="margin:0;" onclick="showModalDemo('和合系列插画')"><img src="6.jpg"><div class="card-content"><strong>和合系列插画</strong></div></div>
+            </div>
+        </div>
+
+        <!-- 个人页面 -->
+        <div id="profilePage" class="page">
+            <div class="profile-header">
+                <div class="avatar"><i class="fas fa-palette"></i></div>
+                <h3>My-:D</h3>
+                <p>UI/VX & 视觉传达</p>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <i class="fas fa-envelope"></i> 1804848161@qq.com<br>
+                    <i class="fab fa-behance"></i> behance.net/linyu<br>
+                    <button class="btn-primary" id="contactBtn">联系合作</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" data-page="home">
+            <i class="fas fa-home"></i><span>首页</span>
+        </div>
+        <div class="nav-item" data-page="portfolio">
+            <i class="fas fa-th-large"></i><span>作品集</span>
+        </div>
+        <div class="nav-item" data-page="profile">
+            <i class="fas fa-user"></i><span>我的</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        document.getElementById(`${pageId}Page`).classList.add('active-page');
+        document.querySelectorAll('.nav-item').forEach(item => {
+            if(item.dataset.page === pageId) item.classList.add('active');
+            else item.classList.remove('active');
+        });
+    }
+    document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchPage(btn.dataset.page));
+    });
+
+    function showToast(msg) {
+        let t = document.createElement('div');
+        t.innerText = msg;
+        t.style.position = 'fixed';
+        t.style.bottom = '80px';
+        t.style.left = '50%';
+        t.style.transform = 'translateX(-50%)';
+        t.style.backgroundColor = '#F04E98';
+        t.style.color = 'white';
+        t.style.padding = '6px 16px';
+        t.style.borderRadius = '40px';
+        t.style.fontSize = '12px';
+        t.style.zIndex = '999';
+        t.style.boxShadow = '0 0 10px #00FFBF';
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 1500);
+    }
+    function showModalDemo(projectName) {
+        alert(`作品详情: ${projectName}\n完整交互请访问网页版作品集。`);
+    }
+    document.getElementById('contactBtn')?.addEventListener('click', () => {
+        showToast('感谢关注，欢迎邮件交流');
+    });
+</script>
+</body>
+</html>
